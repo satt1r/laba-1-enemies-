@@ -11,6 +11,9 @@ public sealed class EnemyTemplate
     private readonly BigNumber goldNumerator;
     private readonly BigNumber goldDenominator;
 
+    internal string EnemyTypeName { get; init; } = nameof(Enemy);
+    internal int? TypeParameter { get; init; }
+
     public string Name { get; }
     public string IconName { get; }
     public BigNumber BaseLife { get; }

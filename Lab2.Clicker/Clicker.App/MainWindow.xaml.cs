@@ -9,12 +9,14 @@ using System.Windows.Controls;
 using System.Windows.Media.Imaging;
 using Clicker.Core;
 using Microsoft.Win32;
+using Lab4.Core;
 
 namespace Clicker.App;
 
 public partial class MainWindow : Window
 {
     private GameSession? session;
+    private readonly ISaveList<Player> playerSaver = new PlayerSaver();
     private string iconsFolder = Path.Combine(AppContext.BaseDirectory, "Assets", "icons");
     private string? displayedIconPath;
     private bool initialized;
@@ -35,7 +37,7 @@ public partial class MainWindow : Window
             return;
 
         initialized = true;
-        LoadGame(Path.Combine(AppContext.BaseDirectory, "Assets", "templates", "enemies.sample.json"));
+        LoadGame(Path.Combine(AppContext.BaseDirectory, "Assets", "templates", "enemies.lab4.json"));
     }
 
     private void LoadJson_Click(object sender, RoutedEventArgs e)
@@ -52,6 +54,8 @@ public partial class MainWindow : Window
             EnemyCatalog catalog = EnemyCatalog.LoadFromJson(path);
             var nextSession = new GameSession(catalog);
             session = nextSession;
+            SaveProgressButton.IsEnabled = true;
+            LoadProgressButton.IsEnabled = true;
             BonusScene.Children.Clear();
             sphereButtons.Clear();
             clock.Restart();
@@ -68,9 +72,52 @@ public partial class MainWindow : Window
             RefreshGame();
             StatusText.Text = "Новая игра. Нажимай на противника, зарабатывай золото и улучшай урон.";
         }
-        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or ArgumentException)
+        catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException or ArgumentException)
         {
             StatusText.Text = "Не удалось загрузить шаблоны: " + exception.Message;
+        }
+    }
+
+    private void SaveProgress_Click(object sender, RoutedEventArgs e)
+    {
+        if (session is null)
+            return;
+
+        var dialog = new SaveFileDialog { Filter = "JSON files (*.json)|*.json", DefaultExt = ".json",
+            FileName = "progress.json" };
+        if (dialog.ShowDialog(this) != true)
+            return;
+
+        try
+        {
+            playerSaver.Save(session.Player, dialog.FileName);
+            StatusText.Text = "Прогресс сохранён.";
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            StatusText.Text = "Не удалось сохранить прогресс: " + exception.Message;
+        }
+    }
+
+    private void LoadProgress_Click(object sender, RoutedEventArgs e)
+    {
+        if (session is null)
+            return;
+
+        var dialog = new OpenFileDialog { Filter = "JSON files (*.json)|*.json", CheckFileExists = true };
+        if (dialog.ShowDialog(this) != true)
+            return;
+
+        try
+        {
+            Player player = playerSaver.Load(dialog.FileName);
+            session.RestorePlayer(player);
+            RefreshGame();
+            StatusText.Text = "Прогресс загружен.";
+        }
+        catch (Exception exception) when (exception is IOException or InvalidDataException or UnauthorizedAccessException)
+        {
+            StatusText.Text = "Не удалось загрузить прогресс: " + exception.Message;
         }
     }
 
@@ -92,12 +139,15 @@ public partial class MainWindow : Window
 
         Advance();
         if (!session.CanAttack) return;
-        BigNumber damage = session.EffectiveDamage;
+        BigNumber healthBefore = session.CurrentEnemy.Health;
         bool won = session.Attack(out BigNumber reward);
         RefreshGame();
+        BigNumber healthAfter = session.CurrentEnemy.Health;
         StatusText.Text = won
             ? $"Победа! Получено {FormatNumber(reward)} золота. Появился следующий противник."
-            : $"Нанесено {FormatNumber(damage)} урона.";
+            : healthAfter < healthBefore
+                ? $"Здоровье противника уменьшилось на {FormatNumber(healthBefore - healthAfter)}."
+                : "Противник восстановил здоровье после удара.";
     }
 
     private void Upgrade_Click(object sender, RoutedEventArgs e)
@@ -117,7 +167,7 @@ public partial class MainWindow : Window
             return;
 
         Player player = session.Player;
-        Enemy enemy = session.CurrentEnemy;
+        IEnemy enemy = session.CurrentEnemy;
         SetNumber(GoldValue, player.Gold);
         SetNumber(DamageValue, session.EffectiveDamage);
         SetNumber(LevelValue, player.Level);
@@ -127,6 +177,7 @@ public partial class MainWindow : Window
         StageValue.ToolTip = $"Этап {session.Stage}";
         EnemyNameValue.Text = enemy.Name;
         EnemyNameValue.ToolTip = enemy.Name;
+        EnemyTypeValue.Text = enemy.TypeDescription;
         HealthValue.Text = $"Здоровье: {FormatNumber(enemy.Health)} / {FormatNumber(enemy.MaxHealth)}";
         HealthValue.ToolTip = $"Здоровье: {enemy.Health} / {enemy.MaxHealth}";
         RewardValue.Text = $"Награда: {FormatNumber(enemy.GoldReward)} золота";

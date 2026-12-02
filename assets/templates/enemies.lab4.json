@@ -1,0 +1,34 @@
+[
+  {
+    "$type": "CNormalEnemyTemplate",
+    "Name": "Машина",
+    "IconName": "car.png",
+    "BaseLife": 40,
+    "LifeModifier": 1.1,
+    "BaseGold": 50,
+    "GoldModifier": 1.15,
+    "SpawnChance": 40
+  },
+  {
+    "$type": "CArmoredEnemyTemplate",
+    "Name": "Ковальски в броне",
+    "IconName": "KAVALSKI!.png",
+    "BaseLife": 45,
+    "LifeModifier": 1.1,
+    "BaseGold": 65,
+    "GoldModifier": 1.15,
+    "SpawnChance": 30,
+    "Armor": 30
+  },
+  {
+    "$type": "CHealingEnemyTemplate",
+    "Name": "Птица",
+    "IconName": "ptica cinica.jpg",
+    "BaseLife": 60,
+    "LifeModifier": 1.1,
+    "BaseGold": 70,
+    "GoldModifier": 1.15,
+    "SpawnChance": 30,
+    "HealingPercent": 25
+  }
+]

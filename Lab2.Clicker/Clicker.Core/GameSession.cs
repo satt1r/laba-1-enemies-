@@ -27,8 +27,8 @@ public sealed class GameSession
         BonusController.Update(seconds);
     }
 
-    public Player Player { get; }
-    public Enemy CurrentEnemy { get; private set; }
+    public Player Player { get; private set; }
+    public IEnemy CurrentEnemy { get; private set; }
     public BigNumber Stage => catalog.Stage;
     public BigNumber DefeatedEnemies { get; private set; } = new("0");
     public bool CanUpgrade => Player.Gold >= Player.UpgradeCost;
@@ -56,6 +56,12 @@ public sealed class GameSession
         catalog.Advance();
         CurrentEnemy = catalog.CreateEnemy();
         return true;
+    }
+
+    public void RestorePlayer(Player player)
+    {
+        ArgumentNullException.ThrowIfNull(player);
+        Player = player;
     }
 
     public bool TryUpgrade() => Player.TryUpgrade();

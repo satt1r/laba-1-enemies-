@@ -9,6 +9,6 @@
   <ItemGroup>
     <ProjectReference Include="../Clicker.Core/Clicker.Core.csproj" />
     <Content Include="../../assets/icons/*" Link="Assets/icons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="../../assets/templates/enemies.sample.json" Link="Assets/templates/enemies.sample.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../assets/templates/enemies.lab4.json" Link="Assets/templates/enemies.lab4.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

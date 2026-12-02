@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Clicker.App", "Clicker.App\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TimedClicker.Core", "..\Lab3.TimedClicker\TimedClicker.Core\TimedClicker.Core.csproj", "{C0ED5AD8-89C0-4EE9-B438-7FBD377387DD}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab4.Core", "..\Lab4.Interfaces\Lab4.Core\Lab4.Core.csproj", "{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,6 +71,18 @@ Global
 		{C0ED5AD8-89C0-4EE9-B438-7FBD377387DD}.Release|x64.Build.0 = Release|Any CPU
 		{C0ED5AD8-89C0-4EE9-B438-7FBD377387DD}.Release|x86.ActiveCfg = Release|Any CPU
 		{C0ED5AD8-89C0-4EE9-B438-7FBD377387DD}.Release|x86.Build.0 = Release|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Debug|x64.Build.0 = Debug|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Debug|x86.Build.0 = Debug|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Release|x64.ActiveCfg = Release|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Release|x64.Build.0 = Release|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Release|x86.ActiveCfg = Release|Any CPU
+		{A7BED7A9-B640-4E33-B34A-A8C1B10FD7CF}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

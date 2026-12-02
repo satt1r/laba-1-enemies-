@@ -12,8 +12,8 @@ public sealed class Player
     public BigNumber UpgradeCost { get; private set; }
     public BigNumber Level { get; private set; }
     public Cooldown AttackCooldown { get; } = new();
-    public double AttackInterval { get; private set; } = 0.5;
-    public BigNumber CooldownUpgradeCost { get; private set; } = new("100");
+    public double AttackInterval { get; private set; }
+    public BigNumber CooldownUpgradeCost { get; private set; }
     public bool CanUpgradeCooldown => AttackInterval > 0.1 && Gold >= CooldownUpgradeCost;
 
     public bool TryUpgradeCooldown()
@@ -30,6 +30,12 @@ public sealed class Player
     }
 
     public Player(BigNumber gold, BigNumber damage, BigNumber upgradeCost)
+        : this(gold, damage, upgradeCost, One, 0.5, new BigNumber("100"))
+    {
+    }
+
+    internal Player(BigNumber gold, BigNumber damage, BigNumber upgradeCost,
+        BigNumber level, double attackInterval, BigNumber cooldownUpgradeCost)
     {
         ArgumentNullException.ThrowIfNull(gold);
         ArgumentNullException.ThrowIfNull(damage);
@@ -40,10 +46,19 @@ public sealed class Player
         if (upgradeCost == Zero)
             throw new ArgumentOutOfRangeException(nameof(upgradeCost), "Цена улучшения должна быть больше нуля.");
 
+        if (level == Zero)
+            throw new ArgumentOutOfRangeException(nameof(level));
+        if (!double.IsFinite(attackInterval) || attackInterval is < 0.1 or > 0.5)
+            throw new ArgumentOutOfRangeException(nameof(attackInterval));
+        if (cooldownUpgradeCost == Zero)
+            throw new ArgumentOutOfRangeException(nameof(cooldownUpgradeCost));
+
         Gold = gold;
         Damage = damage;
         UpgradeCost = upgradeCost;
-        Level = One;
+        Level = level;
+        AttackInterval = attackInterval;
+        CooldownUpgradeCost = cooldownUpgradeCost;
     }
 
     public void AddGold(BigNumber amount)

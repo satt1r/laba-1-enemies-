@@ -239,6 +239,7 @@ passed += GameChecks.Run();
 passed += CatalogChecks.Run();
 passed += SessionChecks.Run();
 passed += BonusChecks.Run();
+passed += InterfaceChecks.Run();
 Console.WriteLine($"Passed: {passed} checks.");
 
 string RandomNumber(Random source, int length)

@@ -7,4 +7,7 @@
   <ItemGroup>
     <ProjectReference Include="../../Lab3.TimedClicker/TimedClicker.Core/TimedClicker.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Lab4.Interfaces/Lab4.Core/Lab4.Core.csproj" />
+  </ItemGroup>
 </Project>

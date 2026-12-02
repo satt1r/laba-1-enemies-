@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.36811.4 d17.14
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "laba 1", "laba 1\laba 1.csproj", "{54C19C8F-C75F-4B3F-82FA-A1B584548152}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Lab4.Core", "..\Lab4.Interfaces\Lab4.Core\Lab4.Core.csproj", "{A03081E8-5AB6-4C97-A6A8-F3EBF1400C43}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{54C19C8F-C75F-4B3F-82FA-A1B584548152}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{54C19C8F-C75F-4B3F-82FA-A1B584548152}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{54C19C8F-C75F-4B3F-82FA-A1B584548152}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A03081E8-5AB6-4C97-A6A8-F3EBF1400C43}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A03081E8-5AB6-4C97-A6A8-F3EBF1400C43}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A03081E8-5AB6-4C97-A6A8-F3EBF1400C43}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A03081E8-5AB6-4C97-A6A8-F3EBF1400C43}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

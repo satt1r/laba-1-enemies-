@@ -1,7 +1,7 @@
-﻿<Window x:Class="laba_1.MainWindow"
+<Window x:Class="laba_1.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Редактор противников" Height="560" Width="1000">
+        Title="Редактор противников" Height="660" Width="1000">
     <DockPanel Margin="10">
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0 0 0 10">
@@ -32,6 +32,18 @@
 
             <TextBlock Text="Иконка (выбери в сетке слева)"/>
             <TextBlock Name="SelectedIconTextBlock" Text="—" Margin="0 0 0 5"/>
+
+            <TextBlock Text="Тип противника"/>
+            <ComboBox Name="EnemyTypeBox" SelectedIndex="0" Margin="0 0 0 5"
+                      SelectionChanged="EnemyTypeBox_SelectionChanged">
+                <ComboBoxItem Content="Обычный"/>
+                <ComboBoxItem Content="Бронированный"/>
+                <ComboBoxItem Content="Лечащийся"/>
+            </ComboBox>
+            <StackPanel Name="SpecialPropertyPanel" Visibility="Collapsed" Margin="0 0 0 5">
+                <TextBlock Name="SpecialPropertyLabel"/>
+                <TextBox Name="SpecialPropertyBox"/>
+            </StackPanel>
 
             <TextBlock Text="Базовое здоровье"/>
             <TextBox Name="BaseLifeTextBox" Text="100" Margin="0 0 0 5"/>

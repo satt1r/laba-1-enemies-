@@ -12,21 +12,19 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid>
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <StackPanel>
-                <TextBlock Text="КЛИКЕР" FontSize="28" FontWeight="Bold"/>
-                <TextBlock Text="ПиОГИ · Лабораторные №2–3" Style="{StaticResource Caption}" Margin="0,4,0,0"/>
-            </StackPanel>
-            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Content="Загрузить JSON" Click="LoadJson_Click" Margin="0,0,10,0"
+        <StackPanel>
+            <TextBlock Text="КЛИКЕР" FontSize="28" FontWeight="Bold"/>
+            <TextBlock Text="ПиОГИ · Лабораторные №2–4" Style="{StaticResource Caption}" Margin="0,4,0,0"/>
+            <WrapPanel Margin="0,10,0,0">
+                <Button Content="Загрузить шаблоны" Click="LoadJson_Click" Margin="0,0,10,0"
                         ToolTip="Начать новую игру с выбранными шаблонами"/>
-                <Button Content="Папка иконок" Click="ChooseIcons_Click"/>
-            </StackPanel>
-        </Grid>
+                <Button Content="Папка иконок" Click="ChooseIcons_Click" Margin="0,0,10,0"/>
+                <Button x:Name="SaveProgressButton" Content="Сохранить прогресс" Click="SaveProgress_Click"
+                        IsEnabled="False" Margin="0,0,10,0"/>
+                <Button x:Name="LoadProgressButton" Content="Загрузить прогресс" Click="LoadProgress_Click"
+                        IsEnabled="False"/>
+            </WrapPanel>
+        </StackPanel>
 
         <Grid Grid.Row="1" Margin="0,22,0,20">
             <Grid.ColumnDefinitions>
@@ -95,6 +93,7 @@
                     <StackPanel Grid.Row="2">
                         <TextBlock x:Name="IconHint" Text="Нажимай на иконку, чтобы атаковать" Style="{StaticResource Caption}"
                                    TextWrapping="Wrap" TextAlignment="Center" Margin="0,0,0,14"/>
+                        <TextBlock x:Name="EnemyTypeValue" Style="{StaticResource Caption}" Margin="0,0,0,8"/>
                         <TextBlock x:Name="HealthValue" Text="Здоровье: —" Margin="0,0,0,8" TextTrimming="CharacterEllipsis"/>
                         <ProgressBar x:Name="HealthBar" Minimum="0" Maximum="1000" Height="12"
                                      Foreground="#70DBA0" Background="#29384D" BorderThickness="0"/>

@@ -13,7 +13,7 @@ internal static class SessionChecks
             """);
         var player = new Player(new BigNumber("0"), new BigNumber("10"), new BigNumber("10"));
         var game = new GameSession(catalog, player);
-        Enemy firstEnemy = game.CurrentEnemy;
+        IEnemy firstEnemy = game.CurrentEnemy;
         Check(!game.CanUpgrade, "A new player must not afford an upgrade.");
         Check(!game.TryUpgrade(), "An unaffordable session upgrade must fail.");
         Check(!Attack(game, out BigNumber reward), "The first attack must be nonlethal.");

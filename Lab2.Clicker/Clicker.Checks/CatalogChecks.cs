@@ -37,7 +37,7 @@ internal static class CatalogChecks
         }
         Check(firstCount == 200, "A deterministic probability grid must match 20/80 weights.");
 
-        Enemy original = catalog.CreateEnemy(0);
+        IEnemy original = catalog.CreateEnemy(0);
         CheckEnemy(original, "100", "10");
         Check(!original.TakeDamage(new BigNumber("10"), out _), "A small attack must leave the enemy alive.");
         CheckEnemy(catalog.CreateEnemy(0), "100", "10");
@@ -114,7 +114,7 @@ internal static class CatalogChecks
         EnemyTemplate MakeTemplate(string name, double chance) =>
             new(name, "car.png", new BigNumber("1"), 1m, new BigNumber("0"), 1m, chance);
 
-        void CheckEnemy(Enemy enemy, string health, string gold)
+        void CheckEnemy(IEnemy enemy, string health, string gold)
         {
             Check(enemy.Health.ToString() == health, $"Expected health {health}, got {enemy.Health}.");
             Check(enemy.GoldReward.ToString() == gold, $"Expected gold {gold}, got {enemy.GoldReward}.");

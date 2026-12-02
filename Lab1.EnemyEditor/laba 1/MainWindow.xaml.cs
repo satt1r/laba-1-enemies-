@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using Microsoft.Win32;
+using Lab4.Core;
 
 namespace laba_1
 {
@@ -104,30 +105,72 @@ namespace laba_1
                 return;
             }
 
-            if (!int.TryParse(BaseLifeTextBox.Text, out int baseLife) || baseLife < 0 ||
-                !int.TryParse(BaseGoldTextBox.Text, out int baseGold) || baseGold < 0)
+            if (!IsUnsignedInteger(BaseLifeTextBox.Text.Trim()) ||
+                !IsUnsignedInteger(BaseGoldTextBox.Text.Trim()))
             {
                 MessageBox.Show("Здоровье и золото должны быть целыми числами не меньше 0.");
                 return;
             }
-            if (!TryParseDouble(LifeModifierTextBox.Text, out double lifeModifier) || lifeModifier < 0 ||
-                !TryParseDouble(GoldModifierTextBox.Text, out double goldModifier) || goldModifier < 0)
+            if (!TryParseModifier(LifeModifierTextBox.Text, out decimal lifeModifier) || lifeModifier < 0 ||
+                !TryParseModifier(GoldModifierTextBox.Text, out decimal goldModifier) || goldModifier < 0)
             {
                 MessageBox.Show("Модификаторы должны быть числами не меньше 0.");
                 return;
             }
             if (!TryParseDouble(SpawnChanceTextBox.Text, out double spawnChance) ||
-                spawnChance < 0 || spawnChance > 100)
+                !double.IsFinite(spawnChance) || spawnChance < 0 || spawnChance > 100)
             {
                 MessageBox.Show("Шанс появления должен быть числом от 0 до 100.");
                 return;
             }
 
-            enemyList.AddEnemy(name, selectedIcon.Name, baseLife, lifeModifier,
-                baseGold, goldModifier, spawnChance);
+            CEnemyTemplate enemy;
+            switch (EnemyTypeBox.SelectedIndex)
+            {
+                case 1:
+                    if (!int.TryParse(SpecialPropertyBox.Text, out int armor) || armor is < 0 or > 99)
+                    {
+                        MessageBox.Show("Укажи броню от 0 до 99%.");
+                        return;
+                    }
+                    enemy = new CArmoredEnemyTemplate { Armor = armor };
+                    break;
+                case 2:
+                    if (!int.TryParse(SpecialPropertyBox.Text, out int healing) || healing is < 1 or > 100)
+                    {
+                        MessageBox.Show("Укажи лечение от 1 до 100%.");
+                        return;
+                    }
+                    enemy = new CHealingEnemyTemplate { HealingPercent = healing };
+                    break;
+                default:
+                    enemy = new CNormalEnemyTemplate();
+                    break;
+            }
+
+            enemy.Name = name;
+            enemy.IconName = selectedIcon.Name;
+            enemy.BaseLife = BaseLifeTextBox.Text.Trim();
+            enemy.BaseGold = BaseGoldTextBox.Text.Trim();
+            enemy.LifeModifier = lifeModifier;
+            enemy.GoldModifier = goldModifier;
+            enemy.SpawnChance = spawnChance;
+            enemyList.AddEnemy(enemy);
 
             RefreshEnemiesList();
             NameTextBox.Clear();
+        }
+
+        private void EnemyTypeBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (SpecialPropertyPanel is null)
+                return;
+
+            SpecialPropertyPanel.Visibility = EnemyTypeBox.SelectedIndex == 0
+                ? Visibility.Collapsed
+                : Visibility.Visible;
+            SpecialPropertyLabel.Text = EnemyTypeBox.SelectedIndex == 1 ? "Броня, %" : "Лечение, %";
+            SpecialPropertyBox.Text = "25";
         }
 
         private void RemoveButton_Click(object sender, RoutedEventArgs e)
@@ -153,7 +196,14 @@ namespace laba_1
             }
 
             CEnemyTemplate enemy = enemyList.GetEnemyByIndex(index);
+            string type = enemy switch
+            {
+                CArmoredEnemyTemplate armored => $"Бронированный · броня {armored.Armor}%",
+                CHealingEnemyTemplate healing => $"Лечащийся · лечение {healing.HealingPercent}%",
+                _ => "Обычный"
+            };
             EnemyInfoTextBlock.Text =
+                $"{type}\n" +
                 $"Иконка: {enemy.IconName}\n" +
                 $"Здоровье: {enemy.BaseLife} (x{enemy.LifeModifier})\n" +
                 $"Золото: {enemy.BaseGold} (x{enemy.GoldModifier})\n" +
@@ -217,6 +267,12 @@ namespace laba_1
         }
 
         // ---------- Вспомогательное ----------
+
+        private static bool IsUnsignedInteger(string text) =>
+            text.Length > 0 && text.All(c => c is >= '0' and <= '9');
+
+        private static bool TryParseModifier(string text, out decimal value) =>
+            decimal.TryParse(text.Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value);
 
         // принимает и запятую, и точку
         private static bool TryParseDouble(string text, out double value)

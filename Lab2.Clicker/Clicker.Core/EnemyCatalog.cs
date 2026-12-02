@@ -1,5 +1,5 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
+using Lab4.Core;
 
 namespace Clicker.Core;
 
@@ -41,22 +41,23 @@ public sealed class EnemyCatalog
         ArgumentNullException.ThrowIfNull(json);
         try
         {
-            List<TemplateData?>? data = JsonSerializer.Deserialize<List<TemplateData?>>(json);
-            if (data is null)
-                throw new InvalidDataException("В JSON должен быть массив шаблонов.");
-
-            var templates = new List<EnemyTemplate>();
-            foreach (TemplateData? item in data)
+            var templates = new JsonEnemySaver().Parse(json);
+            return new EnemyCatalog(templates.Select(item =>
             {
-                if (item is null)
-                    throw new InvalidDataException("JSON содержит пустой шаблон.");
-
-                templates.Add(new EnemyTemplate(item.Name, item.IconName,
-                    ReadNumber(item.BaseLife), item.LifeModifier,
-                    ReadNumber(item.BaseGold), item.GoldModifier, item.SpawnChance));
-            }
-
-            return new EnemyCatalog(templates);
+                var (typeName, parameter) = item switch
+                {
+                    CArmoredEnemyTemplate armored => (nameof(ArmoredEnemy), (int?)armored.Armor),
+                    CHealingEnemyTemplate healing => (nameof(HealingEnemy), healing.HealingPercent),
+                    _ => (nameof(Enemy), (int?)null)
+                };
+                return new EnemyTemplate(item.Name, item.IconName,
+                    new BigNumber(item.BaseLife), item.LifeModifier,
+                    new BigNumber(item.BaseGold), item.GoldModifier, item.SpawnChance)
+                {
+                    EnemyTypeName = typeName,
+                    TypeParameter = parameter
+                };
+            }));
         }
         catch (Exception exception) when (exception is JsonException or ArgumentException or FormatException)
         {
@@ -64,9 +65,9 @@ public sealed class EnemyCatalog
         }
     }
 
-    public Enemy CreateEnemy() => CreateEnemy(Random.Shared.NextDouble());
+    public IEnemy CreateEnemy() => CreateEnemy(Random.Shared.NextDouble());
 
-    public Enemy CreateEnemy(double chance)
+    public IEnemy CreateEnemy(double chance)
     {
         if (!double.IsFinite(chance) || chance < 0 || chance >= 1)
             throw new ArgumentOutOfRangeException(nameof(chance), "Нужно число от 0 включительно до 1 не включительно.");
@@ -96,15 +97,6 @@ public sealed class EnemyCatalog
         Stage = Stage + One;
     }
 
-    private static BigNumber ReadNumber(JsonElement value)
-    {
-        if (value.ValueKind != JsonValueKind.Number)
-            throw new InvalidDataException("Здоровье и золото должны быть целыми неотрицательными числами.");
-
-        // Читаем все цифры, не преобразуя значение в int, long или double.
-        return new BigNumber(value.GetRawText());
-    }
-
     private sealed class Entry
     {
         private readonly EnemyTemplate template;
@@ -118,23 +110,14 @@ public sealed class EnemyCatalog
             gold = template.BaseGold;
         }
 
-        public Enemy CreateEnemy() => new(template.Name, template.IconName, health, gold);
+        public IEnemy CreateEnemy() => template.TypeParameter is int parameter
+            ? EnemyFactory.CreateEnemy(template.EnemyTypeName, template.Name, template.IconName, health, gold, parameter)
+            : EnemyFactory.CreateEnemy(template.EnemyTypeName, template.Name, template.IconName, health, gold);
 
         public void Advance()
         {
             health = template.ScaleLife(health);
             gold = template.ScaleGold(gold);
         }
-    }
-
-    private sealed class TemplateData
-    {
-        [JsonRequired] public string Name { get; set; } = "";
-        [JsonRequired] public string IconName { get; set; } = "";
-        [JsonRequired] public JsonElement BaseLife { get; set; }
-        [JsonRequired] public decimal LifeModifier { get; set; }
-        [JsonRequired] public JsonElement BaseGold { get; set; }
-        [JsonRequired] public decimal GoldModifier { get; set; }
-        [JsonRequired] public double SpawnChance { get; set; }
     }
 }
