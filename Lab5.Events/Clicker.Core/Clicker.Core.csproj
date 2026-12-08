@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TimedClicker.Core/TimedClicker.Core.csproj" />
+    <ProjectReference Include="../../Lab4.Interfaces/Lab4.Core/Lab4.Core.csproj" />
+  </ItemGroup>
+</Project>

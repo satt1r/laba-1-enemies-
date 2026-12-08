@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Clicker.Core/Clicker.Core.csproj" />
+    <Content Include="../../assets/icons/*" Link="Assets/icons/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../../assets/templates/enemies.lab4.json" Link="Assets/templates/enemies.lab4.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

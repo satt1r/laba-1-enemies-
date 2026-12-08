@@ -1,0 +1,3 @@
+# Keep the WPF projects covered by the root *.app rule available to Git.
+!/Clicker.App/
+!/TimedClicker.App/
